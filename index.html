@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>Meu Hinário Gospel</title>
+<style>
+:root{--bg:#0b1220;--panel:#151f30;--panel2:#202d42;--line:#34445d;--gold:#e8c979;--gold2:#c6a34e;--txt:#f7f5ef;--muted:#b0bbca;--green:#21856e;--red:#c87575}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:88px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;background:var(--gold);color:#1c2430;font-weight:750}button.alt{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}button.line{background:transparent;border:1px solid #776333;color:var(--gold)}button.danger{background:#482c35;color:#ffdfe3;border:1px solid #70424c}.wrap{max-width:820px;margin:auto;padding:15px}header{position:sticky;top:0;z-index:10;background:#101827ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px 16px}.head{max-width:820px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-size:21px;font-weight:850;letter-spacing:-.6px}.logo span{color:var(--gold)}.tag{font-size:10px;color:var(--muted);letter-spacing:1.4px}.status{font-size:11px;color:var(--gold);border:1px solid #776333;border-radius:30px;padding:6px 9px;white-space:nowrap}
+.page{display:none}.page.on{display:block}.hero{padding:20px;border-radius:20px;background:linear-gradient(135deg,#263a56,#172235);border:1px solid #40516a;margin:5px 0 18px}.hero h1{font-size:25px;line-height:1.15;margin:0 0 8px}.hero p{color:#d2dbe6;margin:0;line-height:1.5;font-size:14px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row .fixed{flex:0 0 auto}h2{font-size:19px;margin:22px 0 11px}h3{font-size:15px;margin:0 0 7px}.muted,.small{color:var(--muted)}.small{font-size:12px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.tile{cursor:pointer;min-height:118px}.tile .emoji{font-size:24px;margin-bottom:7px}.tile p{font-size:12px;color:var(--muted);line-height:1.4;margin:5px 0 0}.field{margin:10px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.field input,.field select,.field textarea,input.search{width:100%;background:#0c1626;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}.field textarea{min-height:110px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}.nav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#111b2b;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom))}.nav button{background:transparent;color:var(--muted);padding:5px 3px;font-size:10px;min-width:53px}.nav button.active{color:var(--gold)}.nav b{display:block;font-size:19px;margin-bottom:2px}.songrow{display:flex;gap:10px;align-items:center;justify-content:space-between}.songrow .grow{min-width:0;flex:1}.songrow strong{display:block;overflow-wrap:anywhere}.songrow .small{margin-top:3px}.empty{text-align:center;padding:23px 12px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);margin-top:12px}.notice{background:#302a1d;border:1px solid #6c5a31;border-radius:12px;padding:12px;color:#f0dfad;font-size:12px;line-height:1.5;margin:12px 0}.tabs{display:flex;gap:5px;padding:4px;background:#0b1524;border-radius:12px;margin:12px 0}.tabs button{flex:1;background:transparent;color:var(--muted);padding:9px 5px}.tabs button.sel{background:var(--gold);color:#1b2430}.chords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.chord{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px;text-align:center}.chord strong{font-size:20px;color:var(--gold)}.chord svg{display:block;width:100%;max-width:145px;height:128px;margin:5px auto}.chord .small{font-size:11px}.detail{margin-top:12px}.lyrics{white-space:pre-wrap;line-height:1.9;font-size:17px;background:#101a2a;border-radius:13px;padding:14px;overflow-wrap:anywhere}.lyrics .ch{color:var(--gold);font-weight:800}.toolbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.toolbar button{padding:8px 10px}.keybed{display:flex;height:130px;overflow:hidden;background:#070d16;border-radius:12px;padding:8px;gap:2px}.wk{flex:1;position:relative;background:#faf8ef;border:1px solid #aab2be;border-radius:0 0 5px 5px;color:#202a3b;display:flex;align-items:end;justify-content:center;padding-bottom:7px;font-size:10px;min-width:0}.wk.hit{background:var(--gold)}.bk{position:relative;z-index:2;background:#202633;color:#fff;width:7%;height:60%;margin:0 -3.5%;border-radius:0 0 4px 4px;flex-shrink:0;font-size:8px;text-align:center;padding-top:5px}.bk.hit{background:#b78b35}.lesson{border-left:3px solid var(--gold);padding:2px 0 2px 13px;margin:15px 0}.lesson p{font-size:13px;line-height:1.55;color:#d3dce7;margin:5px 0}.check{display:flex;gap:9px;align-items:flex-start;margin:10px 0;font-size:13px;color:#d5deea}.check input{accent-color:var(--gold);margin-top:3px}.progress{height:7px;background:#29364a;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;background:var(--gold);width:0}footer{text-align:center;color:#738198;font-size:10px;padding:25px 5px}
+@media(min-width:650px){.wrap{padding:20px}.chords{grid-template-columns:repeat(4,minmax(0,1fr))}.hero h1{font-size:31px}}
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("SW:", err));
+  });
+}
+</script>
+</head>
+<body>
+<header><div class="head"><div><div class="logo">Meu <span>Hinário</span> Gospel</div><div class="tag">APRENDA • TOQUE • ADORE</div></div><div class="status">FUNCIONA OFFLINE*</div></div></header>
+<main class="wrap">
+<section id="home" class="page on">
+ <div class="hero"><h1>Seu louvor começa aqui. 🙏</h1><p>Aprenda violão e teclado do absoluto zero, monte seu hinário e prepare seus momentos de louvor no seu ritmo.</p><div class="actions"><button onclick="openPage('learn')">Começar a aprender</button><button class="alt" onclick="openPage('songs')">Abrir meu hinário</button></div></div>
+ <h2>Escolha por onde começar</h2><div class="grid">
+  <div class="card tile" onclick="openPage('learn')"><div class="emoji">🎸</div><h3>Violão do zero</h3><p>Cordas, postura, afinação e primeiros acordes.</p></div>
+  <div class="card tile" onclick="openPage('piano')"><div class="emoji">🎹</div><h3>Teclado do zero</h3><p>Notas, teclas, acordes e prática das mãos.</p></div>
+  <div class="card tile" onclick="openPage('library')"><div class="emoji">🎼</div><h3>Acordes</h3><p>Diagramas para violão e notas para teclado.</p></div>
+  <div class="card tile" onclick="openPage('songs')"><div class="emoji">📖</div><h3>Meu repertório</h3><p>Cadastre músicas, tom, letra e cifras.</p></div>
+ </div>
+ <h2>Estilos do seu hinário</h2><div class="grid">
+  <div class="card"><h3>📜 Harpa Cristã</h3><p class="small">Inclua os hinos 15, 115 e os que sua igreja canta.</p></div>
+  <div class="card"><h3>🔥 Corinhos de fogo</h3><p class="small">Separe corinhos animados e de celebração.</p></div>
+  <div class="card"><h3>🙌 Adoração</h3><p class="small">Louvores congregacionais e momentos de oração.</p></div>
+  <div class="card"><h3>🎤 Gospel nacional</h3><p class="small">Sara Farias, Gerson Rufino, Fernandinho e outros.</p></div>
+ </div>
+ <h2>Seu progresso</h2><div class="card"><div class="row"><strong id="progressText">0 de 5 etapas concluídas</strong><span class="small" style="text-align:right">Iniciante</span></div><div class="progress" style="margin-top:10px"><span id="progressBar"></span></div><p class="small">Marque as etapas quando praticar. Sem pressa: o importante é a constância.</p><button class="alt" onclick="openPage('learn')">Ver minhas aulas</button></div>
+ <div class="notice">*O aplicativo e seus dados funcionam sem internet depois de baixado e aberto neste aparelho. Faça exportações periódicas para guardar uma cópia do seu repertório.</div>
+</section>
+
+<section id="learn" class="page">
+ <h2>🎸 Aula de violão — do zero</h2><p class="muted">Siga na ordem. Não precisa conhecer música.</p>
+ <div class="lesson"><h3>Aula 1 — Conheça as cordas</h3><p>Com o violão na posição de tocar, a corda mais grossa é a 6ª e a mais fina é a 1ª. Da mais grossa para a mais fina: <b>Mi • Lá • Ré • Sol • Si • Mi</b>.</p></div>
+ <div class="lesson"><h3>Aula 2 — Como apertar as cordas</h3><p>Use a ponta dos dedos, aperte perto do traste metálico e evite encostar nas cordas vizinhas. Toque cada corda separadamente para conferir se o som sai limpo. Se doer, descanse.</p></div>
+ <div class="lesson"><h3>Aula 3 — Seus primeiros acordes</h3><p>Comece por Em (Mi menor), Am (Lá menor), C (Dó) e G (Sol). Treine primeiro colocar os dedos; depois toque corda por corda e, por fim, faça trocas lentas.</p></div>
+ <div class="lesson"><h3>Aula 4 — Ritmo básico</h3><p>Conte 1, 2, 3, 4 em voz alta e faça uma batida suave para baixo em cada número. Mantenha o pulso constante. A batida simples é apenas um exercício inicial.</p></div>
+ <div class="card"><h3>Checklist de prática</h3><div id="checks"></div><p class="small">Acompanhe seu progresso aqui.</p></div>
+ <div class="actions"><button onclick="openPage('library')">Abrir acordes</button><button class="alt" onclick="openPage('piano')">Ir para teclado</button></div>
+</section>
+
+<section id="piano" class="page">
+ <h2>🎹 Aula de teclado — do zero</h2><p class="muted">Vamos reconhecer as notas antes de tocar músicas.</p>
+ <div class="lesson"><h3>Aula 1 — Encontre o Dó</h3><p>As teclas pretas aparecem em grupos de duas e três. O Dó é a tecla branca imediatamente à esquerda de cada grupo de duas teclas pretas.</p></div>
+ <div id="keyboard" class="keybed"></div><p class="small">Toque em uma tecla para ouvir uma nota de referência (se o aparelho permitir áudio).</p>
+ <div class="lesson"><h3>Aula 2 — Notas musicais</h3><p>As notas naturais são Dó, Ré, Mi, Fá, Sol, Lá e Si. Depois do Si, a sequência recomeça no Dó, mais agudo.</p></div>
+ <div class="lesson"><h3>Aula 3 — Primeiro acorde</h3><p>Dó maior (C) é formado por Dó, Mi e Sol. Localize as três teclas e toque juntas com a mão direita. Depois experimente tocar apenas o Dó mais grave com a mão esquerda.</p></div>
+ <div class="lesson"><h3>Aula 4 — Prática das mãos</h3><p>Comece com a mão direita formando o acorde. Quando estiver confortável, acrescente a nota fundamental com a mão esquerda. Vá devagar e relaxe os ombros.</p></div>
+ <button onclick="openPage('library')">Ver acordes do teclado</button>
+</section>
+
+<section id="library" class="page">
+ <h2>🎼 Biblioteca de acordes</h2><p class="muted">Selecione o instrumento e toque em um acorde para ver os detalhes.</p>
+ <div class="tabs"><button id="gTab" class="sel" onclick="setInstrument('guitar')">🎸 Violão</button><button id="pTab" onclick="setInstrument('piano')">🎹 Teclado</button></div>
+ <div id="chordGrid" class="chords"></div><div id="chordInfo" class="card detail"></div>
+</section>
+
+<section id="songs" class="page">
+ <h2>📖 Meu hinário</h2><p class="muted">Cadastre suas músicas. As informações ficam salvas neste navegador.</p>
+ <input class="search" id="search" placeholder="Buscar música, cantor ou categoria..." oninput="renderSongs()">
+ <div class="actions"><button onclick="editSong()">＋ Adicionar música</button><button class="alt" onclick="exportSongs()">Exportar cópia</button></div>
+ <div id="songForm" class="card" style="display:none;margin-top:12px">
+  <h3 id="formTitle">Nova música</h3><input type="hidden" id="songId">
+  <div class="field"><label>Nome da música / hino *</label><input id="title" placeholder="Digite o título"></div>
+  <div class="field"><label>Cantor ou compositor</label><input id="artist" placeholder="Ex.: Sara Farias"></div>
+  <div class="row"><div class="field"><label>Categoria</label><select id="category"><option>Harpa Cristã</option><option>Corinho de fogo</option><option>Adoração</option><option>Gospel nacional</option><option>Outro</option></select></div><div class="field"><label>Tom original</label><select id="songKey"><option value="">Não informado</option><option>C</option><option>C#</option><option>D</option><option>D#</option><option>E</option><option>F</option><option>F#</option><option>G</option><option>G#</option><option>A</option><option>A#</option><option>B</option><option>Am</option><option>Dm</option><option>Em</option></select></div></div>
+  <div class="field"><label>Letra e cifras (cole suas anotações)</label><textarea id="lyrics" placeholder="Exemplo:&#10;[G] Sua anotação de cifra aqui&#10;[D] Continue sua música..."></textarea></div>
+  <div class="field"><label>Observações (andamento, introdução, etc.)</label><textarea id="notes" rows="2" placeholder="Ex.: andamento lento, começar pelo refrão..."></textarea></div>
+  <div class="actions"><button onclick="saveSong()">Salvar</button><button class="alt" onclick="closeForm()">Cancelar</button></div>
+ </div>
+ <div id="songList"></div>
+ <h2>Ideias para seu repertório</h2>
+ <div class="card"><h3>📜 Harpa Cristã</h3><p class="small">Hino 15 • Hino 115 • outros hinos da sua congregação. Confira o título na edição da Harpa que você utiliza e cadastre aqui.</p><button class="line" onclick="quickAdd('Harpa Cristã — Hino 15','Harpa Cristã','Harpa Cristã')">＋ Cadastrar hino 15</button> <button class="line" onclick="quickAdd('Harpa Cristã — Hino 115','Harpa Cristã','Harpa Cristã')">＋ Cadastrar hino 115</button></div>
+ <div class="card" style="margin-top:9px"><h3>🎤 Artistas que você gosta</h3><p class="small">Sara Farias • Gerson Rufino • Fernandinho</p><p class="small">Cadastre os títulos que deseja aprender e organize-os em Gospel nacional ou Adoração.</p></div>
+ <div class="card" style="margin-top:9px"><h3>🔥 Corinhos de fogo</h3><p class="small">Crie uma lista com os corinhos que sua igreja costuma cantar. Você pode usar a categoria “Corinho de fogo”.</p></div>
+</section>
+
+<section id="songView" class="page">
+ <div class="toolbar"><button class="alt" onclick="openPage('songs')">← Voltar</button><button class="alt" onclick="changeFont(-1)">A−</button><button class="alt" onclick="changeFont(1)">A+</button><button class="alt" onclick="transpose(-1)">Tom −</button><button class="alt" onclick="transpose(1)">Tom +</button></div>
+ <div id="songHeading" style="margin:17px 0"></div>
+ <div class="card" style="margin-bottom:12px"><div class="row"><div><div class="small">TOM EXIBIDO</div><strong id="shownKey" style="font-size:22px;color:var(--gold)">—</strong></div><div><div class="small">INSTRUMENTO</div><strong id="viewInstrument">Violão / Teclado</strong></div></div><div class="tabs"><button class="sel" id="vG" onclick="viewInstr('Violão')">🎸 Violão</button><button id="vP" onclick="viewInstr('Teclado')">🎹 Teclado</button></div><div id="viewChordHelp" class="small">As cifras cadastradas aparecem abaixo. Consulte a biblioteca para ver os desenhos e notas.</div></div>
+ <div id="songLyrics" class="lyrics"></div><div id="songNotes" class="card small" style="margin-top:12px;display:none"></div>
+ <div class="actions"><button onclick="editCurrent()">Editar música</button><button class="alt" onclick="toggleFavorite()">☆ Favoritar</button></div>
+</section>
+
+<section id="more" class="page">
+ <h2>⚙️ Mais opções</h2><div class="card"><h3>Backup do repertório</h3><p class="small">Exporte suas músicas em arquivo JSON para não perder seus cadastros se trocar de celular ou navegador.</p><div class="actions"><button onclick="exportSongs()">Exportar repertório</button><button class="alt" onclick="document.getElementById('importFile').click()">Importar arquivo</button><input id="importFile" type="file" accept="application/json" style="display:none" onchange="importSongs(event)"></div></div>
+ <div class="card" style="margin-top:10px"><h3>Sobre esta versão</h3><p class="small">Hinário pessoal e ferramenta de aprendizagem. Não inclui gravações nem letras completas de obras protegidas. Cadastre suas próprias anotações e consulte fontes autorizadas para letras e cifras.</p></div>
+ <div class="card" style="margin-top:10px"><h3>Privacidade</h3><p class="small">Seus cadastros ficam armazenados localmente no navegador deste aparelho. Não são enviados para uma conta online.</p></div>
+</section>
+<footer>Meu Hinário Gospel • Feito para aprender e louvar com alegria.</footer>
+</main>
+<nav class="nav">
+ <button class="active" data-id="home" onclick="openPage('home')"><b>⌂</b>Início</button>
+ <button data-id="learn" onclick="openPage('learn')"><b>🎸</b>Violão</button>
+ <button data-id="piano" onclick="openPage('piano')"><b>🎹</b>Teclado</button>
+ <button data-id="songs" onclick="openPage('songs')"><b>♫</b>Hinário</button>
+ <button data-id="more" onclick="openPage('more')"><b>⋯</b>Mais</button>
+</nav>
+<script>
+const chordData={
+'C':{desc:'Dó maior',f:[-1,3,2,0,1,0],p:['C','E','G']},
+'G':{desc:'Sol maior',f:[3,2,0,0,0,3],p:['G','B','D']},
+'D':{desc:'Ré maior',f:[-1,-1,0,2,3,2],p:['D','F#','A']},
+'Em':{desc:'Mi menor',f:[0,2,2,0,0,0],p:['E','G','B']},
+'Am':{desc:'Lá menor',f:[-1,0,2,2,1,0],p:['A','C','E']},
+'E':{desc:'Mi maior',f:[0,2,2,1,0,0],p:['E','G#','B']},
+'A':{desc:'Lá maior',f:[-1,0,2,2,2,0],p:['A','C#','E']},
+'Dm':{desc:'Ré menor',f:[-1,-1,0,2,3,1],p:['D','F','A']},
+'F':{desc:'Fá maior',f:[1,3,3,2,1,1],p:['F','A','C']}
+};
+let instr='guitar',activeChord='C',currentSong=null,displayFont=17,displayShift=0,viewInstrument='Violão';
+let songs=JSON.parse(localStorage.getItem('myGospelSongs')||'[]');
+let completed=JSON.parse(localStorage.getItem('myGospelProgress')||'[false,false,false,false,false]');
+function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='songs')renderSongs();if(id==='library')renderChords();if(id==='learn')renderChecks()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function guitarSvg(f){let s='<svg viewBox="0 0 120 130" aria-label="Diagrama de acorde"><g stroke="#9eacbf" stroke-width="1.5">';for(let i=0;i<6;i++)s+=`<line x1="${18+i*16}" y1="20" x2="${18+i*16}" y2="112"/>`;for(let j=0;j<5;j++)s+=`<line x1="18" y1="${20+j*18}" x2="98" y2="${20+j*18}"/>`;s+='</g><line x1="18" y1="20" x2="98" y2="20" stroke="#e8c979" stroke-width="4"/>';f.forEach((v,i)=>{let x=18+i*16;if(v>0)s+=`<circle cx="${x}" cy="${20+(v-.5)*18}" r="5.5" fill="#e8c979"/>`;else if(v===0)s+=`<circle cx="${x}" cy="9" r="4" fill="none" stroke="#e8c979" stroke-width="1.5"/>`;else s+=`<path d="M${x-4} 5l8 8m0-8l-8 8" stroke="#d18b80" stroke-width="2"/>`});return s+'</svg>'}
+function setInstrument(v){instr=v;document.getElementById('gTab').classList.toggle('sel',v==='guitar');document.getElementById('pTab').classList.toggle('sel',v==='piano');renderChords()}
+function renderChords(){let box=document.getElementById('chordGrid');box.innerHTML='';Object.entries(chordData).forEach(([name,c])=>{let el=document.createElement('div');el.className='chord';el.innerHTML=`<strong>${name}</strong>${instr==='guitar'?guitarSvg(c.f):`<div style="padding:29px 0;font-size:14px;color:var(--gold)">${c.p.join(' • ')}</div>`}<div class="small">${c.desc}</div><button class="alt" style="margin-top:8px" onclick="showChord('${name}')">Ver acorde</button>`;box.appendChild(el)});showChord(activeChord)}
+function showChord(name){activeChord=name;let c=chordData[name],d=document.getElementById('chordInfo');if(!c)return;d.innerHTML=instr==='guitar'?`<h3>${name} — ${c.desc}</h3>${guitarSvg(c.f)}<p class="small">Da 6ª corda (mais grossa) à 1ª (mais fina): <b>${c.f.map(x=>x<0?'X':x===0?'0':x).join(' · ')}</b><br>X = não tocar; 0 = corda solta; número = casa onde posicionar o dedo. Pressione perto do traste e toque corda por corda para conferir.</p>`:`<h3>${name} — ${c.desc}</h3><p>Notas do acorde: <b style="color:var(--gold)">${c.p.join(' • ')}</b></p><div class="small">Toque as três notas juntas com a mão direita. Experimente a nota fundamental na mão esquerda.</div>`}
+function buildKeyboard(){let el=document.getElementById('keyboard');if(!el)return;let keys=['C','D','E','F','G','A','B','C'];let html='';keys.forEach((k,i)=>{html+=`<div class="wk" onclick="playNote('${k}',this)">${k}</div>`;if(['C','D','F','G','A'].includes(k)&&i!==7)html+=`<div class="bk" onclick="playNote('${k}#',this)">♯</div>`});el.innerHTML=html}
+let audioCtx;function playNote(note,el){el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),250);try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let map={C:261.63,'C#':277.18,D:293.66,'D#':311.13,E:329.63,F:349.23,'F#':369.99,G:392,'G#':415.3,A:440,'A#':466.16,B:493.88};let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=map[note]||261.63;o.type='sine';g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.15,audioCtx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.5);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.52)}catch(e){}}
+function renderChecks(){let labels=['Identifiquei as seis cordas','Pratiquei pressionar as cordas sem trastejar','Montei Em e Am','Treinei a troca entre dois acordes','Fiz uma batida lenta contando até quatro'];document.getElementById('checks').innerHTML=labels.map((t,i)=>`<label class="check"><input type="checkbox" ${completed[i]?'checked':''} onchange="setCheck(${i},this.checked)"><span>${t}</span></label>`).join('');updateProgress()}
+function setCheck(i,v){completed[i]=v;localStorage.setItem('myGospelProgress',JSON.stringify(completed));updateProgress()}
+function updateProgress(){let n=completed.filter(Boolean).length;document.getElementById('progressText').textContent=n+' de 5 etapas concluídas';document.getElementById('progressBar').style.width=(n*20)+'%'}
+function editSong(id=null){let s=id?songs.find(x=>x.id===id):null;document.getElementById('songForm').style.display='block';document.getElementById('formTitle').textContent=s?'Editar música':'Nova música';document.getElementById('songId').value=s?.id||'';document.getElementById('title').value=s?.title||'';document.getElementById('artist').value=s?.artist||'';document.getElementById('category').value=s?.category||'Adoração';document.getElementById('songKey').value=s?.key||'';document.getElementById('lyrics').value=s?.lyrics||'';document.getElementById('notes').value=s?.notes||'';document.getElementById('songForm').scrollIntoView({behavior:'smooth'})}
+function closeForm(){document.getElementById('songForm').style.display='none'}
+function saveSong(){let title=document.getElementById('title').value.trim();if(!title){alert('Informe o título da música.');return}let id=document.getElementById('songId').value;let obj={id:id?Number(id):Date.now(),title,artist:document.getElementById('artist').value.trim(),category:document.getElementById('category').value,key:document.getElementById('songKey').value,lyrics:document.getElementById('lyrics').value,notes:document.getElementById('notes').value,favorite:id?(songs.find(x=>x.id===Number(id))?.favorite||false):false};if(id)songs=songs.map(x=>x.id===Number(id)?obj:x);else songs.unshift(obj);persist();closeForm();renderSongs()}
+function quickAdd(title,artist,category){songs.push({id:Date.now(),title,artist,category,key:'',lyrics:'',notes:'',favorite:false});persist();renderSongs();alert('Hino adicionado. Abra-o para inserir suas cifras e anotações.')}
+function persist(){localStorage.setItem('myGospelSongs',JSON.stringify(songs))}
+function renderSongs(){let q=(document.getElementById('search')?.value||'').toLowerCase();let arr=songs.filter(s=>(s.title+' '+s.artist+' '+s.category).toLowerCase().includes(q));let box=document.getElementById('songList');if(!arr.length){box.innerHTML='<div class="empty">Seu repertório está vazio ou não há resultados. Use “Adicionar música” ou os atalhos da Harpa Cristã.</div>';return}box.innerHTML=arr.map(s=>`<div class="card songrow" style="margin-top:9px"><div class="grow" onclick="viewSong(${s.id})"><strong>${s.favorite?'★ ':''}${esc(s.title)}</strong><div class="small">${esc(s.artist||'Artista não informado')} • ${esc(s.category)}${s.key?' • Tom '+esc(s.key):''}</div></div><button class="alt" onclick="viewSong(${s.id})">Abrir</button><button class="alt" onclick="editSong(${s.id})">✎</button></div>`).join('')}
+function viewSong(id){currentSong=songs.find(s=>s.id===id);if(!currentSong)return;displayShift=0;displayFont=17;viewInstrument='Violão';renderSongView();openPage('songView')}
+function renderSongView(){let s=currentSong;document.getElementById('songHeading').innerHTML=`<h2 style="margin:0 0 4px">${esc(s.title)}</h2><div class="small">${esc(s.artist||'Artista não informado')} • ${esc(s.category)}</div>`;let key=s.key||'—';document.getElementById('shownKey').textContent=key+(displayShift?` (${displayShift>0?'+':''}${displayShift})`:'' );document.getElementById('viewInstrument').textContent=viewInstrument;document.getElementById('vG').classList.toggle('sel',viewInstrument==='Violão');document.getElementById('vP').classList.toggle('sel',viewInstrument==='Teclado');let lyrics=s.lyrics||'Você ainda não adicionou letra ou cifras. Edite esta música e cole suas anotações ou a cifra que deseja estudar.';lyrics=displayShift?transposeText(lyrics,displayShift):lyrics;let safe=esc(lyrics).replace(/\[([A-G](?:#|b)?m?(?:7|sus|add)?(?:\/[A-G])?)\]/g,'<span class="ch">[$1]</span>');let box=document.getElementById('songLyrics');box.innerHTML=safe;box.style.fontSize=displayFont+'px';let note=document.getElementById('songNotes');note.style.display=s.notes?'block':'none';note.textContent=s.notes||''}
+function viewInstr(v){viewInstrument=v;renderSongView()}
+function changeFont(d){displayFont=Math.max(13,Math.min(27,displayFont+d*2));renderSongView()}
+const chrom=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];function transposeChord(ch,steps){let m=ch.match(/^([A-G])([#b]?)(.*)$/);if(!m)return ch;let base=m[1]+m[2],suffix=m[3],idx=chrom.indexOf(base);if(idx<0&&m[2]==='b'){let flat={'Db':'C#','Eb':'D#','Gb':'F#','Ab':'G#','Bb':'A#'};idx=chrom.indexOf(flat[base])}if(idx<0)return ch;return chrom[(idx+steps%12+12)%12]+suffix}
+function transposeText(t,steps){return t.replace(/\b([A-G](?:#|b)?(?:m|maj|min|dim|aug|sus|add)?(?:7|9|11|13)?(?:\/[A-G](?:#|b)?)?)\b/g,x=>{let parts=x.split('/');return transposeChord(parts[0],steps)+(parts[1]?'/'+transposeChord(parts[1],steps):'')})}
+function transpose(d){displayShift+=d;renderSongView()}
+function editCurrent(){editSong(currentSong.id);openPage('songs')}
+function toggleFavorite(){currentSong.favorite=!currentSong.favorite;songs=songs.map(s=>s.id===currentSong.id?currentSong:s);persist();renderSongView();alert(currentSong.favorite?'Adicionado aos favoritos.':'Removido dos favoritos.')}
+function exportSongs(){let blob=new Blob([JSON.stringify(songs,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='meu-hinario-gospel-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function importSongs(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!Array.isArray(data))throw Error();songs=data;persist();renderSongs();alert('Repertório importado com sucesso.')}catch(err){alert('Não foi possível importar. Selecione um backup JSON válido.')}};r.readAsText(f);e.target.value=''}
+buildKeyboard();renderChords();renderChecks();renderSongs();
+</script>
+</body></html>
